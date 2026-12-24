@@ -1,0 +1,137 @@
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+}
+body {
+  margin: 0;
+}
+* {
+  scrollbar-width: none;
+  -webkit-tap-highlight-color: transparent;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+.stage,
+.phone,
+.screen {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  flex: 1;
+}
+.stage {
+  height: 100dvh;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  box-sizing: border-box;
+}
+.screen {
+  overflow: hidden;
+  position: relative;
+  background: white;
+}
+.desktop {
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 24%, #fafafa, #e7e7e7 89%);
+}
+.desktop .phone {
+  position: relative;
+  flex: none;
+  width: 393px;
+  height: 852px;
+  padding: 10px;
+  background: #090909;
+  border-radius: 62px;
+  box-shadow:
+    0 0 0 1px #000,
+    0 0 0 2px #777,
+    0 0 0 3px #363636,
+    0 0 0 4px #888,
+    0 1px 0 4.6px #292929,
+    0 22px 36px -10px #0004,
+    0 4px 10px #0002;
+}
+.keys,
+.keys::before,
+.keys::after {
+  content: '';
+  position: absolute;
+  border-radius: 2px;
+  width: 4px;
+  background: #525252;
+}
+.keys {
+  height: 33px;
+  top: 155px;
+  left: -7px;
+}
+.keys::before {
+  top: 69px;
+  height: 66px;
+  box-shadow: 0 84px #525252;
+}
+.keys::after {
+  top: 136px;
+  height: 102px;
+  left: 423px;
+}
+.desktop .screen {
+  border-radius: 52px;
+  isolation: isolate;
+}
+.status {
+  flex: none;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 31px 0 52px;
+  position: relative;
+  color: #070707;
+}
+.status span {
+  font:
+    700 16px/1 Arial,
+    sans-serif;
+  letter-spacing: -0.35px;
+}
+.status i {
+  position: absolute;
+  width: 118px;
+  height: 34px;
+  background: #070707;
+  border-radius: 30px;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.status i:after {
+  content: '';
+  position: absolute;
+  top: 11px;
+  right: 12px;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(#171929, #0e0d1b 32%, black 65%);
+  border-radius: 50%;
+}
+.handle {
+  flex: none;
+  height: 23px;
+  display: grid;
+  place-items: center;
+}
+.handle:after {
+  content: '';
+  display: block;
+  width: 134px;
+  height: 5px;
+  border-radius: 5px;
+  background: #111;
+}

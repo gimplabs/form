@@ -1,0 +1,621 @@
+.social-page
+  :is(
+    h1,
+    h2,
+    h3,
+    p,
+    .eyebrow,
+    .board-label,
+    .brand-tile,
+    .post-content,
+    .tag-row,
+    .profile-text,
+    .social-links,
+    .submission-history
+  ),
+.social-compose {
+  overflow-wrap: anywhere;
+}
+.social-page .creator-strip {
+  scroll-padding-inline: 20px;
+  overflow-x: auto;
+  gap: 24px;
+  padding: 20px;
+  background: #f7f7f4;
+  scrollbar-width: thin;
+  scroll-snap-type: x proximity;
+}
+.social-page .masonry:not(:has(> :nth-child(6))) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(225px, 100%), 1fr));
+  gap: 22px 18px;
+  align-items: start;
+}
+@media (max-width: 700px) {
+  .social-page .masonry:not(:has(> :nth-child(6))) {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 20px 12px;
+  }
+}
+.social-page .creator-strip > div {
+  display: flex;
+  flex: none;
+  min-width: 202px;
+  gap: 14px;
+  scroll-snap-align: start;
+}
+.social-page .creator-strip a {
+  flex: 1;
+}
+.social-page .creator-strip img {
+  width: 42px;
+  height: 42px;
+}
+.social-page .creator-strip strong {
+  font-size: 13px;
+}
+.social-page .creator-strip small {
+  font-size: 12px;
+}
+.social-page .follow-mini {
+  width: 32px;
+  height: 32px;
+}
+.social-page .creator-strip > .eyebrow {
+  display: none;
+}
+.social-compose {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 28px;
+  align-items: start;
+}
+.social-compose .form-stack {
+  min-width: 0;
+  gap: 16px;
+}
+.social-compose .upload {
+  min-height: 260px;
+  padding: 14px;
+  background: #f6f6f4;
+}
+.social-compose .upload.has-image {
+  padding: 0;
+}
+.social-compose .upload > img {
+  height: auto;
+  max-height: 480px;
+  object-fit: contain;
+}
+.social-compose .form-stack > .button {
+  width: 100%;
+  min-height: 46px;
+}
+.social-compose .tab-links {
+  margin: 0 0 12px;
+}
+.social-compose .tab-links button {
+  font-size: 13px;
+  padding: 12px 0;
+}
+.social-compose .tag-row {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.social-compose .tag-row > .chip,
+.social-page .tag-row > .chip {
+  font-size: 12px;
+  display: inline-flex;
+  white-space: normal;
+  text-align: left;
+  max-width: 100%;
+  flex-shrink: 1;
+}
+.social-compose .profile-favorites {
+  padding: 10px 0;
+}
+.social-compose .profile-favorites .tag-row {
+  max-height: 150px;
+  overflow: auto;
+}
+.post-options {
+  margin-top: 6px;
+  max-height: 166px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  background: white;
+}
+.post-options > button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  color: var(--ink);
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.35;
+  border-bottom: 1px solid var(--line);
+}
+.post-options > button:hover {
+  background: #f7f7f6;
+}
+.post-options > button:focus-visible {
+  outline-offset: -3px;
+}
+.post-options > button > img {
+  width: 34px;
+  height: 38px;
+  object-fit: cover;
+}
+.post-options > button > span {
+  flex: 1;
+}
+.post-options > button small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.post-options .small {
+  margin: 10px;
+}
+.social-page .board-card h3,
+.social-page .brand-card-info h3 {
+  font-size: 15px;
+  line-height: 1.3;
+}
+.social-page .board-card small,
+.social-page .brand-card-info p {
+  font-size: 12px;
+}
+.social-page .board-cover {
+  background: #eee;
+  height: auto;
+  aspect-ratio: 1.28;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+}
+.social-page .board-cover.cover-1 {
+  grid-template-columns: 1fr;
+}
+.social-page .board-cover.cover-2 {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+}
+.social-page .board-cover.cover-2 > img:first-child {
+  grid-row: auto;
+}
+.social-page .board-label {
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(14px, 2vw, 24px);
+  background: #f3f3f1;
+  grid-row: span 2;
+}
+.social-page .board-cover.cover-3 > .board-label:not(:first-child),
+.social-page .board-cover.cover-2 > .board-label {
+  grid-row: auto;
+}
+.social-page .board-entry-actions .icon-button {
+  height: 34px;
+  width: 34px;
+}
+.social-page .board-entry-actions .text-button {
+  min-height: 34px;
+  font-size: 12px;
+  gap: 4px;
+}
+.social-page .board-entry .feed-card {
+  width: 100%;
+  margin: 0;
+  display: block;
+}
+.social-page .board-entry .saved-fit-card {
+  background: #f4f4f0;
+  padding: 14px;
+}
+.social-page .saved-fit-card h3 {
+  font-size: 16px;
+}
+.social-page .saved-fit-card p,
+.social-page .saved-fit-card a {
+  font-size: 13px;
+}
+.social-page .brand-card .brand-tile {
+  padding: 0;
+  aspect-ratio: 1.55;
+  height: auto;
+  overflow: hidden;
+}
+.social-page .brand-card .brand-tile > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s;
+}
+.social-page .brand-card .brand-tile > svg {
+  background: #fff;
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  border-radius: 50%;
+  top: 10px;
+  right: 10px;
+}
+.social-page .brand-card:hover .brand-tile > img {
+  transform: scale(1.03);
+}
+.social-page .brand-card .follow-brand {
+  width: 34px;
+  height: 34px;
+  bottom: 10px;
+}
+.social-page .brand-card-info {
+  padding: 12px 40px 4px 0;
+}
+.social-page .brand-card-info p {
+  padding: 0;
+  line-height: 1.5;
+}
+.social-page .brand-detail {
+  max-width: 900px;
+}
+.social-page .brand-detail p {
+  max-width: 660px;
+}
+.social-page .submission-history > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+.social-page .post-main-photo {
+  max-height: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: #f5f5f2;
+}
+.social-page .post-main-photo > img {
+  max-height: min(88dvh, 940px);
+  object-fit: contain;
+}
+.social-page .creator-line img {
+  height: 42px;
+  width: 42px;
+}
+.social-page .creator-line strong {
+  font-size: 15px;
+}
+.social-page .creator-line small {
+  font-size: 13px;
+}
+.social-page .post-primary-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0 0 20px;
+}
+.social-page .post-primary-actions .button {
+  min-height: 48px;
+  font-size: 14px;
+}
+.social-page .post-content .remix-credit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.social-page .look-price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-block: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+  padding: 12px 0;
+  margin-top: 20px;
+}
+.social-page .look-price strong {
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 24px;
+  letter-spacing: -0.6px;
+  line-height: 1.25;
+}
+.social-page .post-content .social-actions {
+  padding: 12px 0;
+  gap: 22px;
+}
+.social-page .social-actions button {
+  min-height: 36px;
+  font-size: 13px;
+}
+.social-page .post-tag-row {
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.social-page .shop-section:focus {
+  outline: none;
+}
+.social-page .shop-section .section-heading {
+  margin: 26px 0 12px;
+  gap: 10px;
+}
+.social-page .shop-section .section-heading h2 {
+  font-size: 25px;
+}
+.social-page .shop-section .section-heading strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+.social-page .outfit-shop-list img {
+  width: 64px;
+  height: 72px;
+}
+.social-page .outfit-shop-list strong,
+.social-page .outfit-shop-list b,
+.social-page .comments h3 {
+  font-size: 15px;
+  font-weight: 550;
+}
+.social-page .outfit-shop-list small,
+.social-page .comment,
+.social-page .comment-form input {
+  font-size: 13px;
+}
+.social-page .outfit-shop-list > a:hover {
+  background: #f5f5f2;
+}
+.social-page .shop-section .demo-note {
+  font-size: 12px;
+}
+.social-page .comments {
+  margin-top: 15px;
+}
+.social-page .comments .comment {
+  margin-bottom: 6px;
+}
+.social-page .profile-intro {
+  padding: 25px 0 32px;
+}
+.social-page .profile-text .tag-row {
+  flex-wrap: wrap;
+}
+.social-page .profile-text .tag-row > .chip {
+  padding: 7px 10px;
+  min-height: 30px;
+}
+.social-page .profile-text p {
+  font-size: 14px;
+}
+.social-page .profile-stats {
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.social-page .profile-stats strong,
+.social-page .profile-stats span {
+  font-size: 13px;
+}
+.social-page .profile-actions {
+  width: auto;
+  max-width: 255px;
+  flex-wrap: wrap;
+}
+.social-page .profile-actions .button {
+  font-size: 13px;
+  gap: 6px;
+  padding: 12px;
+}
+.social-page .profile-actions .text-button {
+  display: inline-flex;
+  font-size: 12px;
+  margin-top: 0;
+}
+.social-page .social-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 18px;
+}
+.social-page .social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.social-page .review-list p {
+  font-size: 14px;
+}
+.social-page .review-list small,
+.social-page .review-card strong {
+  font-size: 12px;
+}
+.profile-uploads {
+  display: grid;
+  gap: 22px;
+}
+.profile-uploads > div > strong {
+  font-size: 13px;
+  display: block;
+  margin-bottom: 8px;
+}
+.profile-uploads .upload {
+  min-height: 154px;
+}
+.profile-uploads .upload > img {
+  max-height: 240px;
+}
+.profile-uploads .text-button {
+  margin-top: 8px;
+}
+@media (max-width: 1000px) {
+  .social-page .post-primary-actions .button {
+    padding: 10px;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .social-page .profile-actions {
+    max-width: 100%;
+  }
+  .social-page .profile-actions .button {
+    flex: none;
+  }
+  .social-page .social-actions button {
+    font-size: 12px;
+  }
+  .social-page .post-content .social-actions {
+    gap: 15px;
+  }
+  .social-page .shop-section .section-heading h2 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 700px) {
+  .social-compose {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .social-compose .upload {
+    min-height: 145px;
+  }
+  .social-compose .upload > img {
+    max-height: 210px;
+  }
+  .social-compose .demo-note {
+    font-size: 12px;
+    margin: 12px 0 5px;
+  }
+  .social-compose .profile-uploads {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .social-compose .profile-uploads .upload {
+    padding: 8px;
+    min-height: 154px;
+  }
+  .social-page .profile-intro {
+    display: block;
+    position: relative;
+  }
+  .social-page .profile-photo {
+    position: relative;
+    margin-bottom: 15px;
+  }
+  .social-page .profile-actions {
+    margin-top: 18px;
+    justify-content: flex-start;
+    gap: 12px 16px;
+  }
+  .social-page .profile-actions .button {
+    flex: 1;
+    font-size: 13px;
+    min-height: 42px;
+  }
+  .social-page .profile-actions .text-button {
+    font-size: 12px;
+  }
+  .social-page .profile-stats {
+    gap: 14px;
+  }
+  .social-page .profile-stats strong,
+  .social-page .profile-stats span {
+    font-size: 12px;
+  }
+  .social-page .profile-cover > img {
+    filter: none;
+  }
+  .social-page .post-main-photo > img {
+    max-height: 64dvh;
+  }
+  .social-page .post-content h1 {
+    font-size: 36px;
+    line-height: 1.1;
+  }
+  .social-page .post-primary-actions .button {
+    min-height: 44px;
+  }
+  .social-page .post-primary-actions {
+    gap: 8px;
+  }
+  .social-page .creator-line img {
+    width: 36px;
+    height: 36px;
+  }
+  .social-page .look-price {
+    font-size: 13px;
+  }
+  .social-page .look-price strong {
+    font-size: 21px;
+  }
+  .social-page .board-entry-actions .icon-button {
+    height: 29px;
+    width: 29px;
+  }
+  .social-page .board-entry-actions .text-button {
+    font-size: 11px;
+    gap: 3px;
+  }
+  .social-page .board-card h3,
+  .social-page .brand-card-info h3 {
+    font-size: 14px;
+  }
+  .social-page .board-card small,
+  .social-page .brand-card-info p {
+    font-size: 11px;
+  }
+  .social-page .brand-card .brand-tile {
+    aspect-ratio: 1.15;
+  }
+  .social-page .brand-card .follow-brand {
+    width: 30px;
+    height: 30px;
+  }
+  .social-page .brand-card-info {
+    padding-right: 35px;
+  }
+  .social-page .brand-detail h1 {
+    font-size: 44px;
+  }
+  .social-page .board-cover {
+    aspect-ratio: 1;
+  }
+  .social-page .tag-row {
+    gap: 8px;
+  }
+  .social-page .profile-text .tag-row > .chip,
+  .social-page .tag-row > .chip {
+    font-size: 11px;
+  }
+}
+@media (max-width: 370px) {
+  .social-page .social-actions button {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .social-page .post-content .social-actions {
+    gap: 11px;
+  }
+  .social-page .post-primary-actions .button {
+    padding: 8px;
+    font-size: 11px;
+  }
+  .social-page .board-entry-actions .icon-button {
+    height: 26px;
+    width: 26px;
+  }
+  .social-page .board-entry-actions .text-button {
+    font-size: 10px;
+  }
+}

@@ -1,0 +1,340 @@
+.site-header {
+  --bar-height: 76px;
+  height: var(--bar-height);
+  padding-inline: max(var(--gutter), calc((100% - 1850px) / 2 + var(--gutter)));
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.45vw, 44px);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  position: relative;
+  z-index: 30;
+}
+.wordmark {
+  font-family: 'Instrument Sans Variable', Arial, sans-serif;
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -2.2px;
+  display: flex;
+  align-items: flex-start;
+  gap: 3px;
+  color: #181917;
+}
+.wordmark svg {
+  color: var(--green);
+  margin-top: 1px;
+}
+.desktop-nav,
+.desktop-nav a,
+.header-search,
+.header-actions,
+.sell-button,
+.search-hits > a,
+.header-search button {
+  display: flex;
+  align-items: center;
+}
+.desktop-nav {
+  gap: clamp(17px, 1.8vw, 34px);
+  align-self: stretch;
+}
+.desktop-nav a {
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 510;
+  letter-spacing: -0.15px;
+  white-space: nowrap;
+  position: relative;
+  height: 100%;
+  color: #53544f;
+}
+.desktop-nav a:hover,
+.desktop-nav a.active {
+  color: var(--ink);
+}
+.desktop-nav a.active {
+  font-weight: 620;
+}
+.desktop-nav a.active:after {
+  content: '';
+  height: 2px;
+  left: 0;
+  right: 0;
+  position: absolute;
+  background: var(--ink);
+  bottom: -1px;
+}
+.header-search {
+  position: relative;
+  flex: 1;
+  max-width: 420px;
+  min-width: 0;
+  height: 40px;
+  margin-left: auto;
+  gap: 10px;
+  color: #5e605b;
+  background: #eeefeb;
+  border-radius: 99px;
+  padding: 0 15px;
+}
+.header-search:focus-within {
+  box-shadow: 0 0 0 1px var(--green);
+}
+.header-search input {
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  min-height: 36px;
+  background: transparent;
+  font-size: 13px;
+  color: var(--ink);
+  outline: none;
+}
+.header-search input::placeholder {
+  color: #656761;
+}
+.header-search kbd {
+  border: 1px solid #dadbd4;
+  color: #62635c;
+  background: #fafbf86e;
+  border-radius: 5px;
+  padding: 1px 6px;
+  font: inherit;
+  font-size: 12px;
+}
+.header-search button {
+  min-height: 32px;
+  justify-content: center;
+}
+.search-hits {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: min(330px, 90vw);
+  width: 100%;
+  border-radius: 13px;
+  background: white;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  overflow: auto;
+  max-height: calc(100dvh - 110px);
+  box-shadow: 0 8px 30px #1618121a;
+  padding: 7px;
+  z-index: 5;
+}
+.search-hits > a,
+.search-hits p {
+  padding: 8px 10px;
+  gap: 12px;
+  font-size: 13px;
+  min-height: 40px;
+  border-radius: 6px;
+}
+.search-hits p {
+  margin: 0;
+}
+.search-hits > a:is(:hover, :focus) {
+  background: var(--sage);
+}
+.search-hits img {
+  width: 40px;
+  height: 45px;
+  border-radius: 5px;
+  object-fit: cover;
+}
+.search-hits span {
+  min-width: 0;
+}
+.search-hits :is(strong, small) {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.search-hits strong {
+  font-weight: 560;
+}
+.search-hits small {
+  color: var(--muted);
+}
+.search-hits svg:last-child {
+  margin-left: auto;
+}
+.site-header .search-trigger,
+.site-header .mobile-menu-button,
+.mobile-menu {
+  display: none;
+}
+.header-actions {
+  gap: 8px;
+}
+.sell-button {
+  gap: 5px;
+  padding: 0 18px;
+  height: 39px;
+  font-size: 14px;
+  font-weight: 560;
+  background: var(--ink);
+  color: white;
+  border-radius: 99px;
+  margin-right: 6px;
+}
+.sell-button:hover {
+  background: var(--green);
+}
+.notification-dot {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--paper);
+  background: #a94333;
+  position: absolute;
+  right: 7px;
+  top: 4px;
+  border-radius: 50%;
+}
+.header-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-left: 6px;
+}
+.header-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.site-header .notifications {
+  border-radius: 14px;
+  padding: 20px;
+  max-height: 65dvh;
+  overflow: auto;
+}
+.site-header .notifications strong {
+  font-size: 16px;
+  font-weight: 580;
+}
+.site-header .notifications p,
+.site-header .notifications a {
+  font-size: 13px;
+}
+.site-header .notifications a {
+  padding-bottom: 0;
+}
+@media (max-width: 1250px) {
+  .site-header {
+    gap: 21px;
+  }
+  .header-actions {
+    gap: 3px;
+  }
+  .desktop-nav {
+    gap: 17px;
+  }
+  .desktop-nav a {
+    font-size: 13px;
+  }
+  .wordmark {
+    font-size: 30px;
+  }
+  .wordmark svg {
+    width: 18px;
+    height: 18px;
+  }
+  .header-search kbd {
+    display: none;
+  }
+}
+@media (max-width: 1080px) {
+  .site-header {
+    gap: 12px;
+    --bar-height: 68px;
+  }
+  .desktop-nav {
+    margin-left: 10px;
+  }
+  .site-header .search-trigger {
+    display: flex;
+    margin-left: auto;
+  }
+  .header-search {
+    display: none;
+  }
+  .header-search.expanded {
+    display: flex;
+    position: absolute;
+    inset: 10px var(--gutter);
+    padding: 0 14px;
+    z-index: 20;
+    height: calc(100% - 20px);
+    background: #f4f4f0;
+    max-width: none;
+  }
+  .header-search.expanded input {
+    font-size: 16px;
+  }
+  .header-search .close-search {
+    min-width: 32px;
+  }
+}
+@media (max-width: 925px) {
+  .site-header {
+    gap: 4px;
+  }
+  .desktop-nav {
+    display: none;
+  }
+  .site-header .mobile-menu-button {
+    display: flex;
+  }
+  .mobile-menu {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--paper);
+    z-index: 29;
+    padding: 0 var(--gutter) 20px;
+    box-shadow: 0 12px 20px #0001;
+    max-height: calc(100dvh - 135px);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .mobile-menu a {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+  }
+}
+@media (max-width: 700px) {
+  .site-header {
+    --bar-height: 62px;
+    gap: 0;
+  }
+  .wordmark {
+    font-size: 28px;
+  }
+  .wordmark svg {
+    width: 16px;
+    height: 16px;
+  }
+  .header-actions {
+    gap: 1px;
+  }
+  .site-header :is(.desktop-icon, .header-avatar, .sell-button) {
+    display: none;
+  }
+  .site-header .notification-wrap {
+    position: static;
+  }
+  .site-header .notifications {
+    width: auto;
+    left: var(--gutter);
+    right: var(--gutter);
+    top: calc(100% - 3px);
+  }
+}
