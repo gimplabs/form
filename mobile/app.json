@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "FORM",
+    "slug": "form-mobile",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "platforms": ["ios", "web"],
+    "ios": { "supportsTablet": false },
+    "web": { "bundler": "metro" }
+  }
+}
